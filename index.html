@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRUD PWA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Todo CRUD PWA</h1>
+
+    <p class="subtitle">
+        Kelola tugasmu dengan mudah dan efisien ✨
+    </p>
+
+    <div class="form">
+
+        <input
+            type="text"
+            id="title"
+            placeholder="Masukkan tugas baru..."
+        >
+
+        <button
+            class="add-btn"
+            onclick="addTask()"
+        >
+            Tambah
+        </button>
+
+    </div>
+
+    <div class="task-box">
+
+        <h2 class="task-title">
+            Daftar Tugas
+        </h2>
+
+        <ul id="list"></ul>
+
+    </div>
+
+    <p class="footer">
+        Dibuat dengan ❤️ menggunakan PWA
+    </p>
+
+</div>
+
+<script src="app.js"></script>
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+    navigator.serviceWorker.register('sw.js')
+        .then(() => {
+            console.log('Service Worker Berhasil');
+        });
+
+}
+
+Notification.requestPermission()
+.then(permission => {
+
+    console.log(permission);
+
+});
+
+</script>
+
+</body>
+</html>
